@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Địa điểm du lịch - TourismTech</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .page-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 80px 0 60px;
+            margin-top: 70px;
+            color: white;
+        }
+        .filter-section {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            margin-top: -30px;
+            position: relative;
+            z-index: 10;
+        }
+        .destination-card {
+            border: none;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+        .destination-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+        .destination-img {
+            height: 250px;
+            object-fit: cover;
+            width: 100%;
+        }
+        .destination-price {
+            font-size: 24px;
+            font-weight: bold;
+            color: #667eea;
+        }
+        .destination-location {
+            color: #6c757d;
+            font-size: 14px;
+        }
+        .btn-book {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 10px;
+            padding: 10px 20px;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+        .btn-book:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 15px rgba(102,126,234,0.4);
+        }
+        .sidebar-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            margin-bottom: 30px;
+        }
+        .price-range {
+            width: 100%;
+        }
+        .category-item {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .category-item:hover {
+            color: #667eea;
+            padding-left: 10px;
+        }
+        .category-item.active {
+            color: #667eea;
+            font-weight: bold;
+        }
+        .pagination .page-link {
+            color: #667eea;
+            border-radius: 10px;
+            margin: 0 5px;
+        }
+        .pagination .page-item.active .page-link {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-color: #667eea;
+            color: white;
+        }
+        .sort-select {
+            border-radius: 10px;
+            padding: 8px 15px;
+            border: 1px solid #ddd;
+        }
+        .no-results {
+            text-align: center;
+            padding: 50px;
+            background: #f8f9fa;
+            border-radius: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ========== NAVBAR ========== -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+    <div class="container">
+        <a class="navbar-brand fw-bold fs-3" href="index.html">
+            <i class="fas fa-globe-asia text-primary"></i> TourismTech
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav mx-auto">
+                <li class="nav-item"><a class="nav-link" href="index.html">Trang chủ</a></li>
+                <li class="nav-item"><a class="nav-link active" href="destinations.html">Địa điểm</a></li>
+                <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+                <li class="nav-item"><a class="nav-link" href="booking.html">Đặt tour</a></li>
+                <li class="nav-item"><a class="nav-link" href="#contact">Liên hệ</a></li>
+            </ul>
+            <ul class="navbar-nav">
+                <li class="nav-item" id="authNav">
+                    <a class="nav-link" href="login.html">
+                        <i class="fas fa-sign-in-alt"></i> Đăng nhập
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- ========== PAGE HEADER ========== -->
+<section class="page-header text-center">
+    <div class="container">
+        <h1 class="display-4 fw-bold" data-aos="fade-up">Khám phá điểm đến</h1>
+        <p class="lead" data-aos="fade-up" data-aos-delay="100">Những địa điểm du lịch hấp dẫn nhất Việt Nam</p>
+    </div>
+</section>
+
+<!-- ========== FILTER SECTION ========== -->
+<section class="container" data-aos="fade-up" data-aos-delay="200">
+    <div class="filter-section">
+        <div class="row g-3 align-items-end">
+            <div class="col-md-4">
+                <label class="form-label fw-bold"><i class="fas fa-search"></i> Tìm kiếm</label>
+                <input type="text" id="searchInput" class="form-control" placeholder="Nhập tên địa điểm...">
+            </div>
+            <div class="col-md-3">
+                <label class="form-label fw-bold"><i class="fas fa-filter"></i> Lọc theo giá</label>
+                <select id="priceFilter" class="form-select">
+                    <option value="all">Tất cả</option>
+                    <option value="under2">Dưới 2.000.000đ</option>
+                    <option value="2-3">2.000.000đ - 3.000.000đ</option>
+                    <option value="above3">Trên 3.000.000đ</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label fw-bold"><i class="fas fa-sort"></i> Sắp xếp theo</label>
+                <select id="sortFilter" class="form-select">
+                    <option value="name-asc">Tên A-Z</option>
+                    <option value="name-desc">Tên Z-A</option>
+                    <option value="price-asc">Giá tăng dần</option>
+                    <option value="price-desc">Giá giảm dần</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <button class="btn btn-primary w-100" onclick="resetFilters()">
+                    <i class="fas fa-undo-alt"></i> Reset
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== DESTINATIONS LIST ========== -->
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <!-- Sidebar với danh mục -->
+            <div class="col-lg-3 mb-4" data-aos="fade-right">
+                <div class="sidebar-card">
+                    <h5 class="fw-bold mb-3"><i class="fas fa-tags"></i> Danh mục</h5>
+                    <div id="categoryList">
+                        <div class="category-item active" data-cat="all">📌 Tất cả địa điểm</div>
+                        <div class="category-item" data-cat="mien-bac">🏔️ Miền Bắc</div>
+                        <div class="category-item" data-cat="mien-trung">🏖️ Miền Trung</div>
+                        <div class="category-item" data-cat="mien-nam">🌴 Miền Nam</div>
+                    </div>
+                </div>
+                
+                <div class="sidebar-card">
+                    <h5 class="fw-bold mb-3"><i class="fas fa-info-circle"></i> Thông tin</h5>
+                    <p class="small text-muted">TourismTech cung cấp các tour du lịch chất lượng cao với giá tốt nhất thị trường. Đặt ngay để nhận ưu đãi hấp dẫn!</p>
+                    <hr>
+                    <p class="small mb-0"><i class="fas fa-phone text-primary"></i> Hotline: 1900 1234</p>
+                    <p class="small"><i class="fas fa-envelope text-primary"></i> Email: info@tourismtech.com</p>
+                </div>
+            </div>
+
+            <!-- Danh sách địa điểm -->
+            <div class="col-lg-9">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <p class="mb-0" id="resultCount">Đang tải...</p>
+                </div>
+                <div class="row" id="destinationsContainer">
+                    <!-- Dữ liệu sẽ load từ JavaScript -->
+                </div>
+                
+                <!-- Phân trang -->
+                <div class="d-flex justify-content-center mt-4">
+                    <nav>
+                        <ul class="pagination" id="pagination">
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer class="bg-dark text-white pt-5 pb-4 mt-5" id="contact">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-4">
+                <h4 class="fw-bold mb-3"><i class="fas fa-globe-asia text-primary"></i> TourismTech</h4>
+                <p>Ứng dụng công nghệ hàng đầu trong lĩnh vực du lịch, mang đến trải nghiệm thông minh và tiện lợi nhất cho khách hàng.</p>
+                <div class="mt-3">
+                    <a href="#" class="text-white me-3"><i class="fab fa-facebook-f fa-lg"></i></a>
+                    <a href="#" class="text-white me-3"><i class="fab fa-twitter fa-lg"></i></a>
+                    <a href="#" class="text-white me-3"><i class="fab fa-instagram fa-lg"></i></a>
+                    <a href="#" class="text-white"><i class="fab fa-youtube fa-lg"></i></a>
+                </div>
+            </div>
+            <div class="col-lg-2">
+                <h5 class="fw-bold mb-3">Liên kết nhanh</h5>
+                <ul class="list-unstyled">
+                    <li class="mb-2"><a href="index.html" class="text-white-50 text-decoration-none">Trang chủ</a></li>
+                    <li class="mb-2"><a href="destinations.html" class="text-white-50 text-decoration-none">Địa điểm</a></li>
+                    <li class="mb-2"><a href="blog.html" class="text-white-50 text-decoration-none">Blog</a></li>
+                    <li class="mb-2"><a href="booking.html" class="text-white-50 text-decoration-none">Đặt tour</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-3">
+                <h5 class="fw-bold mb-3">Hỗ trợ</h5>
+                <ul class="list-unstyled">
+                    <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none">Chính sách bảo mật</a></li>
+                    <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none">Điều khoản sử dụng</a></li>
+                    <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none">Chính sách hủy tour</a></li>
+                    <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-3">
+                <h5 class="fw-bold mb-3">Liên hệ</h5>
+                <ul class="list-unstyled">
+                    <li class="mb-2"><i class="fas fa-map-marker-alt me-2"></i> 123 Công Nghệ, Hà Nội</li>
+                    <li class="mb-2"><i class="fas fa-phone me-2"></i> 1900 1234</li>
+                    <li class="mb-2"><i class="fas fa-envelope me-2"></i> info@tourismtech.com</li>
+                </ul>
+            </div>
+        </div>
+        <hr class="mt-4">
+        <div class="text-center">
+            <p class="mb-0">&copy; 2025 TourismTech - Ứng dụng công nghệ vào du lịch</p>
+        </div>
+    </div>
+</footer>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="js/main.js"></script>
+<script>
+    // Initialize AOS
+    AOS.init({ duration: 1000, once: true });
+    
+    // Biến lưu trữ dữ liệu hiện tại
+    let currentDestinations = [];
+    let filteredDestinations = [];
+    let currentPage = 1;
+    let itemsPerPage = 6;
+    let currentCategory = 'all';
+    let currentSearch = '';
+    let currentPriceFilter = 'all';
+    let currentSort = 'name-asc';
+    
+    // Gán category cho từng địa điểm (dựa trên vị trí)
+    function getCategory(location) {
+        const mienBac = ['Quảng Ninh', 'Lào Cai', 'Hà Nội', 'Ninh Bình', 'Hải Phòng', 'Hà Giang', 'Sapa'];
+        const mienTrung = ['Quảng Nam', 'Đà Nẵng', 'Huế', 'Nha Trang', 'Đà Nẵng', 'Hội An'];
+        const mienNam = ['Lâm Đồng', 'Kiên Giang', 'TP.HCM', 'Phú Quốc', 'Vũng Tàu', 'Cần Thơ'];
+        
+        if (mienBac.some(item => location.includes(item))) return 'mien-bac';
+        if (mienTrung.some(item => location.includes(item))) return 'mien-trung';
+        if (mienNam.some(item => location.includes(item))) return 'mien-nam';
+        return 'all';
+    }
+    
+    // Lọc theo category
+    function filterByCategory(dest, category) {
+        if (category === 'all') return true;
+        return getCategory(dest.location) === category;
+    }
+    
+    // Lọc theo giá
+    function filterByPrice(dest, priceFilter) {
+        const price = dest.price;
+        switch(priceFilter) {
+            case 'under2': return price < 2000000;
+            case '2-3': return price >= 2000000 && price <= 3000000;
+            case 'above3': return price > 3000000;
+            default: return true;
+        }
+    }
+    
+    // Lọc theo tìm kiếm
+    function filterBySearch(dest, search) {
+        if (!search) return true;
+        return dest.name.toLowerCase().includes(search.toLowerCase()) || 
+               dest.location.toLowerCase().includes(search.toLowerCase());
+    }
+    
+    // Sắp xếp
+    function sortDestinations(destinations, sort) {
+        const sorted = [...destinations];
+        switch(sort) {
+            case 'name-asc':
+                return sorted.sort((a, b) => a.name.localeCompare(b.name));
+            case 'name-desc':
+                return sorted.sort((a, b) => b.name.localeCompare(a.name));
+            case 'price-asc':
+                return sorted.sort((a, b) => a.price - b.price);
+            case 'price-desc':
+                return sorted.sort((a, b) => b.price - a.price);
+            default:
+                return sorted;
+        }
+    }
+    
+    // Áp dụng tất cả bộ lọc
+    function applyFilters() {
+        let result = [...currentDestinations];
+        
+        // Lọc theo danh mục
+        result = result.filter(d => filterByCategory(d, currentCategory));
+        
+        // Lọc theo giá
+        result = result.filter(d => filterByPrice(d, currentPriceFilter));
+        
+        // Lọc theo tìm kiếm
+        result = result.filter(d => filterBySearch(d, currentSearch));
+        
+        // Sắp xếp
+        result = sortDestinations(result, currentSort);
+        
+        filteredDestinations = result;
+        currentPage = 1;
+        displayDestinationsPage();
+        updateResultCount();
+        updatePagination();
+    }
+    
+    // Hiển thị địa điểm theo trang
+    function displayDestinationsPage() {
+        const container = document.getElementById('destinationsContainer');
+        if (!container) return;
+        
+        const start = (currentPage - 1) * itemsPerPage;
+        const end = start + itemsPerPage;
+        const pageDestinations = filteredDestinations.slice(start, end);
+        
+        if (pageDestinations.length === 0) {
+            container.innerHTML = `
+                <div class="col-12">
+                    <div class="no-results">
+                        <i class="fas fa-search fa-3x text-muted mb-3"></i>
+                        <h5>Không tìm thấy địa điểm</h5>
+                        <p class="text-muted">Vui lòng thử lại với từ khóa khác</p>
+                        <button class="btn btn-primary" onclick="resetFilters()">Reset bộ lọc</button>
+                    </div>
+                </div>
+            `;
+            return;
+        }
+        
+        container.innerHTML = pageDestinations.map(dest => `
+            <div class="col-md-6 col-xl-6 mb-4">
+                <div class="destination-card">
+                    <img src="${dest.image}" class="destination-img" alt="${dest.name}">
+                    <div class="p-3">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <h5 class="fw-bold mb-0">${dest.name}</h5>
+                            <span class="destination-price">${dest.price.toLocaleString()}đ</span>
+                        </div>
+                        <p class="destination-location mb-2">
+                            <i class="fas fa-map-marker-alt text-danger"></i> ${dest.location}
+                        </p>
+                        <p class="small text-muted mb-3">${dest.description.substring(0, 80)}...</p>
+                        <a href="booking.html?destId=${dest.id}" class="btn btn-book text-white">
+                            Đặt tour ngay <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+    }
+    
+    // Cập nhật số lượng kết quả
+    function updateResultCount() {
+        const resultCount = document.getElementById('resultCount');
+        if (resultCount) {
+            resultCount.innerHTML = `<i class="fas fa-map-marker-alt"></i> Tìm thấy ${filteredDestinations.length} địa điểm`;
+        }
+    }
+    
+    // Cập nhật phân trang
+    function updatePagination() {
+        const pagination = document.getElementById('pagination');
+        if (!pagination) return;
+        
+        const totalPages = Math.ceil(filteredDestinations.length / itemsPerPage);
+        if (totalPages <= 1) {
+            pagination.innerHTML = '';
+            return;
+        }
+        
+        let html = '';
+        if (currentPage > 1) {
+            html += `<li class="page-item"><a class="page-link" href="#" onclick="changePage(${currentPage - 1}); return false;"><i class="fas fa-chevron-left"></i></a></li>`;
+        }
+        
+        for (let i = 1; i <= totalPages; i++) {
+            if (i === 1 || i === totalPages || (i >= currentPage - 1 && i <= currentPage + 1)) {
+                html += `<li class="page-item ${i === currentPage ? 'active' : ''}">
+                            <a class="page-link" href="#" onclick="changePage(${i}); return false;">${i}</a>
+                         </li>`;
+            } else if (i === currentPage - 2 || i === currentPage + 2) {
+                html += `<li class="page-item disabled"><span class="page-link">...</span></li>`;
+            }
+        }
+        
+        if (currentPage < totalPages) {
+            html += `<li class="page-item"><a class="page-link" href="#" onclick="changePage(${currentPage + 1}); return false;"><i class="fas fa-chevron-right"></i></a></li>`;
+        }
+        
+        pagination.innerHTML = html;
+    }
+    
+    // Chuyển trang
+    function changePage(page) {
+        currentPage = page;
+        displayDestinationsPage();
+        updatePagination();
+        window.scrollTo({ top: 400, behavior: 'smooth' });
+    }
+    
+    // Reset tất cả bộ lọc
+    function resetFilters() {
+        currentCategory = 'all';
+        currentSearch = '';
+        currentPriceFilter = 'all';
+        currentSort = 'name-asc';
+        
+        document.getElementById('searchInput').value = '';
+        document.getElementById('priceFilter').value = 'all';
+        document.getElementById('sortFilter').value = 'name-asc';
+        
+        document.querySelectorAll('.category-item').forEach(item => {
+            item.classList.remove('active');
+            if (item.dataset.cat === 'all') item.classList.add('active');
+        });
+        
+        applyFilters();
+    }
+    
+    // Xử lý sự kiện khi tải trang
+    document.addEventListener('DOMContentLoaded', function() {
+        // Lấy dữ liệu từ biến destinations trong main.js
+        if (typeof destinations !== 'undefined') {
+            currentDestinations = [...destinations];
+            applyFilters();
+        } else {
+            console.error('Không tìm thấy dữ liệu destinations');
+        }
+        
+        // Gán sự kiện cho các bộ lọc
+        const searchInput = document.getElementById('searchInput');
+        if (searchInput) {
+            searchInput.addEventListener('keyup', function() {
+                currentSearch = this.value;
+                applyFilters();
+            });
+        }
+        
+        const priceFilter = document.getElementById('priceFilter');
+        if (priceFilter) {
+            priceFilter.addEventListener('change', function() {
+                currentPriceFilter = this.value;
+                applyFilters();
+            });
+        }
+        
+        const sortFilter = document.getElementById('sortFilter');
+        if (sortFilter) {
+            sortFilter.addEventListener('change', function() {
+                currentSort = this.value;
+                applyFilters();
+            });
+        }
+        
+        // Gán sự kiện cho danh mục
+        document.querySelectorAll('.category-item').forEach(item => {
+            item.addEventListener('click', function() {
+                document.querySelectorAll('.category-item').forEach(i => i.classList.remove('active'));
+                this.classList.add('active');
+                currentCategory = this.dataset.cat;
+                applyFilters();
+            });
+        });
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản trị hệ thống - TourismTech</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f2f5;
+            overflow-x: hidden;
+        }
+
+        /* ========== SIDEBAR ========== */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 280px;
+            height: 100%;
+            background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            transition: all 0.3s ease;
+            z-index: 100;
+            overflow-y: auto;
+        }
+
+        .sidebar-header {
+            padding: 25px 20px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: 20px;
+        }
+
+        .sidebar-header i {
+            font-size: 50px;
+            color: #667eea;
+        }
+
+        .sidebar-header h4 {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        .sidebar-header p {
+            font-size: 12px;
+            opacity: 0.7;
+            margin: 0;
+        }
+
+        .nav-link {
+            color: rgba(255,255,255,0.8);
+            padding: 12px 25px;
+            margin: 5px 15px;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav-link i {
+            width: 24px;
+            font-size: 18px;
+        }
+
+        .nav-link:hover {
+            background: rgba(102,126,234,0.3);
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .nav-link.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 5px 15px rgba(102,126,234,0.3);
+        }
+
+        /* ========== MAIN CONTENT ========== */
+        .main-content {
+            margin-left: 280px;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+
+        /* Top Navbar */
+        .top-navbar {
+            background: white;
+            border-radius: 15px;
+            padding: 15px 25px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .page-title h2 {
+            font-size: 24px;
+            font-weight: bold;
+            margin: 0;
+            color: #333;
+        }
+
+        .page-title p {
+            margin: 0;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-avatar {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .user-name {
+            font-weight: bold;
+            color: #333;
+        }
+
+        .logout-btn {
+            background: #fee2e2;
+            color: #dc2626;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            background: #dc2626;
+            color: white;
+        }
+
+        /* Stats Cards */
+        .stats-card {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .stats-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .stats-icon {
+            width: 55px;
+            height: 55px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+        }
+
+        .stats-info h3 {
+            font-size: 28px;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        .stats-info p {
+            margin: 0;
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* Tables */
+        .table-card {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            margin-bottom: 25px;
+        }
+
+        .table-card h5 {
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .table {
+            margin-bottom: 0;
+        }
+
+        .table thead th {
+            border-bottom: 2px solid #e0e0e0;
+            color: #555;
+            font-weight: 600;
+        }
+
+        .badge-pending {
+            background: #fef3c7;
+            color: #d97706;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .badge-confirmed {
+            background: #d1fae5;
+            color: #059669;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        /* Chart Card */
+        .chart-card {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            height: 100%;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .sidebar {
+                width: 80px;
+            }
+            .sidebar .nav-link span,
+            .sidebar-header p,
+            .sidebar-header h4 {
+                display: none;
+            }
+            .sidebar .nav-link {
+                justify-content: center;
+                padding: 12px;
+            }
+            .sidebar .nav-link i {
+                margin: 0;
+                font-size: 22px;
+            }
+            .main-content {
+                margin-left: 80px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                margin-left: 0;
+            }
+            .sidebar {
+                transform: translateX(-100%);
+            }
+            .sidebar.show {
+                transform: translateX(0);
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <i class="fas fa-globe-asia"></i>
+        <h4>TourismTech</h4>
+        <p>Quản trị hệ thống</p>
+    </div>
+    <nav>
+        <a href="#" class="nav-link active" onclick="showPage('dashboard')">
+            <i class="fas fa-tachometer-alt"></i> <span>Tổng quan</span>
+        </a>
+        <a href="#" class="nav-link" onclick="showPage('destinations')">
+            <i class="fas fa-map-marker-alt"></i> <span>Quản lý địa điểm</span>
+        </a>
+        <a href="#" class="nav-link" onclick="showPage('tours')">
+            <i class="fas fa-bus"></i> <span>Quản lý tour</span>
+        </a>
+        <a href="#" class="nav-link" onclick="showPage('bookings')">
+            <i class="fas fa-ticket-alt"></i> <span>Quản lý đặt tour</span>
+        </a>
+        <a href="#" class="nav-link" onclick="showPage('users')">
+            <i class="fas fa-users"></i> <span>Quản lý người dùng</span>
+        </a>
+        <a href="#" class="nav-link" onclick="showPage('posts')">
+            <i class="fas fa-newspaper"></i> <span>Quản lý bài viết</span>
+        </a>
+        <a href="#" class="nav-link" onclick="logout()">
+            <i class="fas fa-sign-out-alt"></i> <span>Đăng xuất</span>
+        </a>
+    </nav>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main-content">
+    <!-- Top Navbar -->
+    <div class="top-navbar">
+        <div class="page-title">
+            <h2>Dashboard</h2>
+            <p>Chào mừng bạn đến với trang quản trị</p>
+        </div>
+        <div class="user-info">
+            <div class="user-avatar">
+                <i class="fas fa-user-shield"></i>
+            </div>
+            <div class="user-name">Admin</div>
+            <button class="btn logout-btn" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- CONTENT PAGES -->
+    <!-- Dashboard Page -->
+    <div id="dashboardPage">
+        <!-- Stats Cards -->
+        <div class="row mb-4">
+            <div class="col-md-3 mb-3">
+                <div class="stats-card">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div class="stats-info">
+                            <h3 id="totalDestinations">0</h3>
+                            <p>Địa điểm du lịch</p>
+                        </div>
+                        <div class="stats-icon" style="background: #e0e7ff; color: #4f46e5;">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="stats-card">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div class="stats-info">
+                            <h3 id="totalTours">0</h3>
+                            <p>Tour du lịch</p>
+                        </div>
+                        <div class="stats-icon" style="background: #dcfce7; color: #16a34a;">
+                            <i class="fas fa-bus"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="stats-card">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div class="stats-info">
+                            <h3 id="totalBookings">0</h3>
+                            <p>Đơn đặt tour</p>
+                        </div>
+                        <div class="stats-icon" style="background: #fef3c7; color: #d97706;">
+                            <i class="fas fa-ticket-alt"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="stats-card">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div class="stats-info">
+                            <h3 id="totalUsers">0</h3>
+                            <p>Người dùng</p>
+                        </div>
+                        <div class="stats-icon" style="background: #fce7f3; color: #db2777;">
+                            <i class="fas fa-users"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chart và Recent Bookings -->
+        <div class="row">
+            <div class="col-lg-6 mb-4">
+                <div class="chart-card">
+                    <h5><i class="fas fa-chart-line"></i> Thống kê đặt tour theo tháng</h5>
+                    <canvas id="bookingChart" height="200"></canvas>
+                </div>
+            </div>
+            <div class="col-lg-6 mb-4">
+                <div class="table-card">
+                    <h5><i class="fas fa-clock"></i> Đơn đặt tour gần đây</h5>
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Khách hàng</th>
+                                    <th>Địa điểm</th>
+                                    <th>Ngày đi</th>
+                                    <th>Trạng thái</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recentBookings">
+                                <tr><td colspan="5" class="text-center">Đang tải...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Destinations Page -->
+    <div id="destinationsPage" style="display: none;">
+        <div class="table-card">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5><i class="fas fa-map-marker-alt"></i> Danh sách địa điểm</h5>
+                <button class="btn btn-primary" onclick="addDestination()">
+                    <i class="fas fa-plus"></i> Thêm địa điểm
+                </button>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr><th>ID</th><th>Tên địa điểm</th><th>Vị trí</th><th>Giá</th><th>Thao tác</th></tr>
+                    </thead>
+                    <tbody id="destinationsTable"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tours Page -->
+    <div id="toursPage" style="display: none;">
+        <div class="table-card">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5><i class="fas fa-bus"></i> Danh sách tour du lịch</h5>
+                <button class="btn btn-primary" onclick="addTour()">
+                    <i class="fas fa-plus"></i> Thêm tour
+                </button>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr><th>ID</th><th>Tên tour</th><th>Địa điểm</th><th>Thời gian</th><th>Giá</th><th>Thao tác</th></tr>
+                    </thead>
+                    <tbody id="toursTable"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bookings Page -->
+    <div id="bookingsPage" style="display: none;">
+        <div class="table-card">
+            <h5><i class="fas fa-ticket-alt"></i> Danh sách đơn đặt tour</h5>
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr><th>ID</th><th>Khách hàng</th><th>SĐT</th><th>Địa điểm</th><th>Ngày đi</th><th>Số người</th><th>Tổng tiền</th><th>Trạng thái</th></tr>
+                    </thead>
+                    <tbody id="bookingsTable"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Users Page -->
+    <div id="usersPage" style="display: none;">
+        <div class="table-card">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5><i class="fas fa-users"></i> Danh sách người dùng</h5>
+                <button class="btn btn-primary" onclick="addUser()">
+                    <i class="fas fa-plus"></i> Thêm người dùng
+                </button>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr><th>ID</th><th>Tên đăng nhập</th><th>Email</th><th>Vai trò</th><th>Thao tác</th></tr>
+                    </thead>
+                    <tbody id="usersTable"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Posts Page -->
+    <div id="postsPage" style="display: none;">
+        <div class="table-card">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5><i class="fas fa-newspaper"></i> Danh sách bài viết</h5>
+                <button class="btn btn-primary" onclick="addPost()">
+                    <i class="fas fa-plus"></i> Thêm bài viết
+                </button>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr><th>ID</th><th>Tiêu đề</th><th>Ngày đăng</th><th>Thao tác</th></tr>
+                    </thead>
+                    <tbody id="postsTable"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ========== DỮ LIỆU MẪU ==========
+    let destinations = JSON.parse(localStorage.getItem('destinations')) || [
+        { id: 1, name: "Vịnh Hạ Long", location: "Quảng Ninh", price: 2500000 },
+        { id: 2, name: "Phố cổ Hội An", location: "Quảng Nam", price: 1500000 },
+        { id: 3, name: "Sa Pa", location: "Lào Cai", price: 3000000 },
+        { id: 4, name: "Đà Lạt", location: "Lâm Đồng", price: 2200000 },
+        { id: 5, name: "Phú Quốc", location: "Kiên Giang", price: 3500000 }
+    ];
+
+    let tours = JSON.parse(localStorage.getItem('tours')) || [
+        { id: 1, name: "Tour Hạ Long 3N2Đ", destination: "Vịnh Hạ Long", duration: "3 ngày 2 đêm", price: 3500000 },
+        { id: 2, name: "Tour Hội An 2N1Đ", destination: "Phố cổ Hội An", duration: "2 ngày 1 đêm", price: 2000000 }
+    ];
+
+    let bookings = JSON.parse(localStorage.getItem('bookings')) || [];
+    let users = JSON.parse(localStorage.getItem('users')) || [
+        { id: 1, username: "admin", email: "admin@tourismtech.com", role: "admin" },
+        { id: 2, username: "user1", email: "user1@example.com", role: "user" }
+    ];
+    let posts = JSON.parse(localStorage.getItem('posts')) || [
+        { id: 1, title: "Bài viết 1", date: "2025-01-15" }
+    ];
+
+    // Lưu dữ liệu
+    function saveAllData() {
+        localStorage.setItem('destinations', JSON.stringify(destinations));
+        localStorage.setItem('tours', JSON.stringify(tours));
+        localStorage.setItem('bookings', JSON.stringify(bookings));
+        localStorage.setItem('users', JSON.stringify(users));
+        localStorage.setItem('posts', JSON.stringify(posts));
+    }
+
+    // Cập nhật số liệu dashboard
+    function updateStats() {
+        document.getElementById('totalDestinations').innerHTML = destinations.length;
+        document.getElementById('totalTours').innerHTML = tours.length;
+        document.getElementById('totalBookings').innerHTML = bookings.length;
+        document.getElementById('totalUsers').innerHTML = users.length;
+    }
+
+    // Hiển thị bảng địa điểm
+    function displayDestinations() {
+        const container = document.getElementById('destinationsTable');
+        if (container) {
+            container.innerHTML = destinations.map(d => `
+                <tr>
+                    <td>${d.id}</td>
+                    <td>${d.name}</td>
+                    <td>${d.location}</td>
+                    <td>${d.price.toLocaleString()} VND</td>
+                    <td><button class="btn btn-sm btn-danger" onclick="deleteDestination(${d.id})"><i class="fas fa-trash"></i></button></td>
+                </tr>
+            `).join('');
+        }
+    }
+
+    // Hiển thị bảng tour
+    function displayTours() {
+        const container = document.getElementById('toursTable');
+        if (container) {
+            container.innerHTML = tours.map(t => `
+                <tr><td>${t.id}</td><td>${t.name}</td><td>${t.destination}</td><td>${t.duration}</td><td>${t.price.toLocaleString()} VND</td>
+                <td><button class="btn btn-sm btn-danger" onclick="deleteTour(${t.id})"><i class="fas fa-trash"></i></button></td></tr>
+            `).join('');
+        }
+    }
+
+    // Hiển thị bảng đặt tour
+    function displayBookings() {
+        const container = document.getElementById('bookingsTable');
+        if (container) {
+            if (bookings.length === 0) {
+                container.innerHTML = '<tr><td colspan="8" class="text-center">Chưa có đơn đặt tour nào</td></tr>';
+            } else {
+                container.innerHTML = bookings.map(b => `
+                    <tr><td>${b.id}</td><td>${b.userName || 'N/A'}</td><td>${b.userPhone || 'N/A'}</td>
+                    <td>${b.destinationName}</td><td>${b.bookingDate}</td><td>${b.numberOfPeople}</td>
+                    <td>${(b.totalPrice || 0).toLocaleString()} VND</td>
+                    <td><span class="badge-pending">Chờ xử lý</span></td></tr>
+                `).join('');
+            }
+        }
+        
+        // Recent bookings cho dashboard
+        const recentContainer = document.getElementById('recentBookings');
+        if (recentContainer) {
+            const recent = bookings.slice(-5).reverse();
+            if (recent.length === 0) {
+                recentContainer.innerHTML = '<tr><td colspan="5" class="text-center">Chưa có đơn đặt tour nào</td></tr>';
+            } else {
+                recentContainer.innerHTML = recent.map(b => `
+                    <tr><td>${b.id}</td><td>${b.userName || 'N/A'}</td><td>${b.destinationName}</td>
+                    <td>${b.bookingDate}</td><td><span class="badge-pending">Chờ xử lý</span></td></tr>
+                `).join('');
+            }
+        }
+    }
+
+    // Hiển thị bảng người dùng
+    function displayUsers() {
+        const container = document.getElementById('usersTable');
+        if (container) {
+            container.innerHTML = users.map(u => `
+                <tr><td>${u.id}</td><td>${u.username}</td><td>${u.email}</td>
+                <td><span class="badge ${u.role === 'admin' ? 'bg-danger' : 'bg-secondary'}">${u.role}</span></td>
+                <td><button class="btn btn-sm btn-danger" onclick="deleteUser(${u.id})"><i class="fas fa-trash"></i></button></td></tr>
+            `).join('');
+        }
+    }
+
+    // Hiển thị bảng bài viết
+    function displayPosts() {
+        const container = document.getElementById('postsTable');
+        if (container) {
+            container.innerHTML = posts.map(p => `
+                <tr><td>${p.id}</td><td>${p.title}</td><td>${p.date}</td>
+                <td><button class="btn btn-sm btn-danger" onclick="deletePost(${p.id})"><i class="fas fa-trash"></i></button></td></tr>
+            `).join('');
+        }
+    }
+
+    // Xóa địa điểm
+    function deleteDestination(id) {
+        if (confirm('Xóa địa điểm này?')) {
+            destinations = destinations.filter(d => d.id !== id);
+            saveAllData();
+            displayDestinations();
+            updateStats();
+        }
+    }
+
+    // Xóa tour
+    function deleteTour(id) {
+        if (confirm('Xóa tour này?')) {
+            tours = tours.filter(t => t.id !== id);
+            saveAllData();
+            displayTours();
+            updateStats();
+        }
+    }
+
+    // Xóa người dùng
+    function deleteUser(id) {
+        if (confirm('Xóa người dùng này?')) {
+            users = users.filter(u => u.id !== id);
+            saveAllData();
+            displayUsers();
+            updateStats();
+        }
+    }
+
+    // Xóa bài viết
+    function deletePost(id) {
+        if (confirm('Xóa bài viết này?')) {
+            posts = posts.filter(p => p.id !== id);
+            saveAllData();
+            displayPosts();
+            updateStats();
+        }
+    }
+
+    // Thêm mới (alert demo)
+    function addDestination() { alert('Tính năng thêm địa điểm đang phát triển'); }
+    function addTour() { alert('Tính năng thêm tour đang phát triển'); }
+    function addUser() { alert('Tính năng thêm người dùng đang phát triển'); }
+    function addPost() { alert('Tính năng thêm bài viết đang phát triển'); }
+
+    // Hiển thị trang
+    function showPage(page) {
+        document.getElementById('dashboardPage').style.display = 'none';
+        document.getElementById('destinationsPage').style.display = 'none';
+        document.getElementById('toursPage').style.display = 'none';
+        document.getElementById('bookingsPage').style.display = 'none';
+        document.getElementById('usersPage').style.display = 'none';
+        document.getElementById('postsPage').style.display = 'none';
+        
+        if (page === 'dashboard') document.getElementById('dashboardPage').style.display = 'block';
+        if (page === 'destinations') { document.getElementById('destinationsPage').style.display = 'block'; displayDestinations(); }
+        if (page === 'tours') { document.getElementById('toursPage').style.display = 'block'; displayTours(); }
+        if (page === 'bookings') { document.getElementById('bookingsPage').style.display = 'block'; displayBookings(); }
+        if (page === 'users') { document.getElementById('usersPage').style.display = 'block'; displayUsers(); }
+        if (page === 'posts') { document.getElementById('postsPage').style.display = 'block'; displayPosts(); }
+        
+        // Cập nhật active cho nav-link
+        document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+        event.currentTarget.classList.add('active');
+    }
+
+    // Đăng xuất
+    function logout() {
+        localStorage.removeItem('currentUser');
+        window.location.href = '../login.html';
+    }
+
+    // Khởi tạo biểu đồ
+    let chart;
+    function initChart() {
+        const ctx = document.getElementById('bookingChart').getContext('2d');
+        chart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['Tháng 1', 'Tháng 2', 'Tháng 3', 'Tháng 4', 'Tháng 5', 'Tháng 6'],
+                datasets: [{
+                    label: 'Số lượng đặt tour',
+                    data: [12, 19, 15, 25, 22, 30],
+                    borderColor: '#667eea',
+                    backgroundColor: 'rgba(102,126,234,0.1)',
+                    tension: 0.4,
+                    fill: true
+                }]
+            },
+            options: { responsive: true, maintainAspectRatio: true }
+        });
+    }
+
+    // Khởi tạo
+    document.addEventListener('DOMContentLoaded', function() {
+        // Kiểm tra đăng nhập
+        const currentUser = localStorage.getItem('currentUser');
+        if (!currentUser) {
+            window.location.href = '../login.html';
+            return;
+        }
+        
+        updateStats();
+        displayBookings();
+        initChart();
+    });
+</script>
+</body>
+</html>

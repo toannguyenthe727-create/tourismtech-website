@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đặt tour du lịch - TourismTech</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .page-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 80px 0 60px;
+            margin-top: 70px;
+            color: white;
+        }
+        .booking-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .booking-info {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 30px;
+            color: white;
+            height: 100%;
+        }
+        .booking-info i {
+            font-size: 50px;
+            margin-bottom: 20px;
+        }
+        .booking-form {
+            padding: 30px;
+        }
+        .form-control, .form-select {
+            border-radius: 10px;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+        }
+        .form-control:focus, .form-select:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.2rem rgba(102,126,234,0.25);
+        }
+        .btn-submit {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 10px;
+            padding: 14px;
+            font-size: 18px;
+            font-weight: bold;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102,126,234,0.4);
+        }
+        .tour-summary {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .summary-item:last-child {
+            border-bottom: none;
+        }
+        .total-price {
+            font-size: 24px;
+            font-weight: bold;
+            color: #667eea;
+        }
+        .benefit-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .benefit-item i {
+            width: 30px;
+            color: #28a745;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ========== NAVBAR ========== -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+    <div class="container">
+        <a class="navbar-brand fw-bold fs-3" href="index.html">
+            <i class="fas fa-globe-asia text-primary"></i> TourismTech
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav mx-auto">
+                <li class="nav-item"><a class="nav-link" href="index.html">Trang chủ</a></li>
+                <li class="nav-item"><a class="nav-link" href="destinations.html">Địa điểm</a></li>
+                <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+                <li class="nav-item"><a class="nav-link active" href="booking.html">Đặt tour</a></li>
+                <li class="nav-item"><a class="nav-link" href="#contact">Liên hệ</a></li>
+            </ul>
+            <ul class="navbar-nav">
+                <li class="nav-item" id="authNav">
+                    <a class="nav-link" href="login.html">
+                        <i class="fas fa-sign-in-alt"></i> Đăng nhập
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- ========== PAGE HEADER ========== -->
+<section class="page-header text-center">
+    <div class="container">
+        <h1 class="display-4 fw-bold" data-aos="fade-up">Đặt tour du lịch</h1>
+        <p class="lead" data-aos="fade-up" data-aos-delay="100">Điền thông tin để đặt lịch khám phá điểm đến mơ ước</p>
+    </div>
+</section>
+
+<!-- ========== BOOKING SECTION ========== -->
+<section class="py-5">
+    <div class="container">
+        <div class="row g-4">
+            <!-- Left: Booking Form -->
+            <div class="col-lg-7" data-aos="fade-right">
+                <div class="booking-card">
+                    <div class="booking-form">
+                        <h3 class="fw-bold mb-4"><i class="fas fa-ticket-alt text-primary"></i> Thông tin đặt tour</h3>
+                        
+                        <form id="bookingForm">
+                            <!-- Thông tin cá nhân -->
+                            <div class="row">
+                                <div class="col-md-12 mb-3">
+                                    <label class="form-label fw-bold">Họ và tên <span class="text-danger">*</span></label>
+                                    <input type="text" id="bookingName" class="form-control" placeholder="Nhập họ và tên" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-bold">Số điện thoại <span class="text-danger">*</span></label>
+                                    <input type="tel" id="bookingPhone" class="form-control" placeholder="Nhập số điện thoại" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-bold">Email <span class="text-danger">*</span></label>
+                                    <input type="email" id="bookingEmail" class="form-control" placeholder="example@email.com" required>
+                                </div>
+                            </div>
+                            
+                            <!-- Thông tin tour -->
+                            <div class="row">
+                                <div class="col-md-12 mb-3">
+                                    <label class="form-label fw-bold">Chọn địa điểm <span class="text-danger">*</span></label>
+                                    <select id="bookingDestination" class="form-select" required>
+                                        <option value="">-- Chọn địa điểm --</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-bold">Ngày khởi hành <span class="text-danger">*</span></label>
+                                    <input type="date" id="bookingDate" class="form-control" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-bold">Số lượng người <span class="text-danger">*</span></label>
+                                    <input type="number" id="bookingPeople" class="form-control" min="1" max="20" value="1" required>
+                                </div>
+                                <div class="col-md-12 mb-3">
+                                    <label class="form-label fw-bold">Ghi chú thêm</label>
+                                    <textarea id="bookingNote" class="form-control" rows="3" placeholder="Yêu cầu đặc biệt (nếu có)..."></textarea>
+                                </div>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-submit text-white mt-2">
+                                <i class="fas fa-check-circle"></i> Xác nhận đặt tour
+                            </button>
+                        </form>
+                        
+                        <div id="bookingMessage" class="mt-3"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right: Booking Info & Summary -->
+            <div class="col-lg-5" data-aos="fade-left">
+                <div class="booking-info">
+                    <i class="fas fa-headset"></i>
+                    <h3 class="fw-bold mb-3">Hỗ trợ 24/7</h3>
+                    <p>Đội ngũ tư vấn viên luôn sẵn sàng hỗ trợ bạn mọi lúc mọi nơi</p>
+                    <hr class="bg-white opacity-25">
+                    <div class="benefit-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span class="ms-2">Cam kết giá tốt nhất</span>
+                    </div>
+                    <div class="benefit-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span class="ms-2">Hỗ trợ đặt tour nhanh chóng</span>
+                    </div>
+                    <div class="benefit-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span class="ms-2">Thanh toán linh hoạt</span>
+                    </div>
+                    <div class="benefit-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span class="ms-2">Chính sách hủy tour linh động</span>
+                    </div>
+                    
+                    <hr class="bg-white opacity-25">
+                    
+                    <div class="tour-summary bg-white text-dark">
+                        <h5 class="fw-bold mb-3"><i class="fas fa-receipt"></i> Tạm tính</h5>
+                        <div class="summary-item">
+                            <span>Giá tour cơ bản:</span>
+                            <span id="summaryPrice">0 VND</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Số lượng khách:</span>
+                            <span id="summaryPeople">0</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Thuế & phí (5%):</span>
+                            <span id="summaryTax">0 VND</span>
+                        </div>
+                        <div class="summary-item fw-bold">
+                            <span>Tổng cộng:</span>
+                            <span id="summaryTotal" class="total-price">0 VND</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer class="bg-dark text-white pt-5 pb-4 mt-5" id="contact">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-4">
+                <h4 class="fw-bold mb-3"><i class="fas fa-globe-asia text-primary"></i> TourismTech</h4>
+                <p>Ứng dụng công nghệ hàng đầu trong lĩnh vực du lịch, mang đến trải nghiệm thông minh và tiện lợi nhất cho khách hàng.</p>
+                <div class="mt-3">
+                    <a href="#" class="text-white me-3"><i class="fab fa-facebook-f fa-lg"></i></a>
+                    <a href="#" class="text-white me-3"><i class="fab fa-twitter fa-lg"></i></a>
+                    <a href="#" class="text-white me-3"><i class="fab fa-instagram fa-lg"></i></a>
+                    <a href="#" class="text-white"><i class="fab fa-youtube fa-lg"></i></a>
+                </div>
+            </div>
+            <div class="col-lg-2">
+                <h5 class="fw-bold mb-3">Liên kết nhanh</h5>
+                <ul class="list-unstyled">
+                    <li class="mb-2"><a href="index.html" class="text-white-50 text-decoration-none">Trang chủ</a></li>
+                    <li class="mb-2"><a href="destinations.html" class="text-white-50 text-decoration-none">Địa điểm</a></li>
+                    <li class="mb-2"><a href="blog.html" class="text-white-50 text-decoration-none">Blog</a></li>
+                    <li class="mb-2"><a href="booking.html" class="text-white-50 text-decoration-none">Đặt tour</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-3">
+                <h5 class="fw-bold mb-3">Hỗ trợ</h5>
+                <ul class="list-unstyled">
+                    <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none">Chính sách bảo mật</a></li>
+                    <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none">Điều khoản sử dụng</a></li>
+                    <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none">Chính sách hủy tour</a></li>
+                    <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-3">
+                <h5 class="fw-bold mb-3">Liên hệ</h5>
+                <ul class="list-unstyled">
+                    <li class="mb-2"><i class="fas fa-map-marker-alt me-2"></i> 123 Công Nghệ, Hà Nội</li>
+                    <li class="mb-2"><i class="fas fa-phone me-2"></i> 1900 1234</li>
+                    <li class="mb-2"><i class="fas fa-envelope me-2"></i> info@tourismtech.com</li>
+                </ul>
+            </div>
+        </div>
+        <hr class="mt-4">
+        <div class="text-center">
+            <p class="mb-0">&copy; 2025 TourismTech - Ứng dụng công nghệ vào du lịch</p>
+        </div>
+    </div>
+</footer>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="js/main.js"></script>
+<script>
+    // Initialize AOS
+    AOS.init({ duration: 1000, once: true });
+    
+    // Biến lưu thông tin tour hiện tại
+    let currentDestination = null;
+    
+    // Load danh sách địa điểm vào select
+    function loadDestinations() {
+        const select = document.getElementById('bookingDestination');
+        if (select && typeof destinations !== 'undefined' && destinations.length > 0) {
+            select.innerHTML = '<option value="">-- Chọn địa điểm --</option>' + 
+                destinations.map(dest => `<option value="${dest.id}" data-price="${dest.price}" data-name="${dest.name}" data-location="${dest.location}">${dest.name} - ${dest.location} (${dest.price.toLocaleString()} VND)</option>`).join('');
+        } else {
+            console.error('Không tìm thấy dữ liệu destinations');
+        }
+    }
+    
+    // Cập nhật bảng tính giá
+    function updateSummary() {
+        const select = document.getElementById('bookingDestination');
+        const people = parseInt(document.getElementById('bookingPeople').value) || 0;
+        
+        if (select && select.value) {
+            const selectedOption = select.options[select.selectedIndex];
+            const price = parseInt(selectedOption.dataset.price) || 0;
+            const name = selectedOption.dataset.name || '';
+            const location = selectedOption.dataset.location || '';
+            
+            currentDestination = { id: parseInt(select.value), name, location, price };
+            
+            const totalPrice = price * people;
+            const tax = totalPrice * 0.05;
+            const grandTotal = totalPrice + tax;
+            
+            document.getElementById('summaryPrice').innerHTML = `${price.toLocaleString()} VND`;
+            document.getElementById('summaryPeople').innerHTML = people;
+            document.getElementById('summaryTax').innerHTML = `${tax.toLocaleString()} VND`;
+            document.getElementById('summaryTotal').innerHTML = `${grandTotal.toLocaleString()} VND`;
+        } else {
+            document.getElementById('summaryPrice').innerHTML = '0 VND';
+            document.getElementById('summaryPeople').innerHTML = '0';
+            document.getElementById('summaryTax').innerHTML = '0 VND';
+            document.getElementById('summaryTotal').innerHTML = '0 VND';
+            currentDestination = null;
+        }
+    }
+    
+    // Xử lý đặt tour
+    function handleBookingSubmit(event) {
+        event.preventDefault();
+        
+        // Kiểm tra đăng nhập
+        if (!isLoggedIn()) {
+            alert('Vui lòng đăng nhập để đặt tour!');
+            window.location.href = 'login.html';
+            return;
+        }
+        
+        // Lấy thông tin form
+        const name = document.getElementById('bookingName').value.trim();
+        const phone = document.getElementById('bookingPhone').value.trim();
+        const email = document.getElementById('bookingEmail').value.trim();
+        const destId = parseInt(document.getElementById('bookingDestination').value);
+        const date = document.getElementById('bookingDate').value;
+        const people = parseInt(document.getElementById('bookingPeople').value);
+        const note = document.getElementById('bookingNote').value || '';
+        
+        // Kiểm tra thông tin
+        if (!name || !phone || !email || !destId || !date || !people) {
+            alert('Vui lòng điền đầy đủ thông tin!');
+            return;
+        }
+        
+        if (!currentDestination || currentDestination.id !== destId) {
+            const select = document.getElementById('bookingDestination');
+            const selectedOption = select.options[select.selectedIndex];
+            currentDestination = {
+                id: destId,
+                name: selectedOption.dataset.name,
+                location: selectedOption.dataset.location,
+                price: parseInt(selectedOption.dataset.price)
+            };
+        }
+        
+        if (!currentDestination) {
+            alert('Địa điểm không hợp lệ!');
+            return;
+        }
+        
+        const user = getCurrentUser();
+        const totalPrice = currentDestination.price * people;
+        const tax = totalPrice * 0.05;
+        const grandTotal = totalPrice + tax;
+        
+        // Tạo đơn hàng mới
+        const newBooking = {
+            id: bookings.length + 1,
+            userId: user.id,
+            userName: name,
+            userPhone: phone,
+            userEmail: email,
+            destinationId: destId,
+            destinationName: currentDestination.name,
+            destinationLocation: currentDestination.location,
+            price: currentDestination.price,
+            totalPrice: grandTotal,
+            bookingDate: date,
+            numberOfPeople: people,
+            note: note,
+            status: 'pending',
+            createdAt: new Date().toISOString()
+        };
+        
+        bookings.push(newBooking);
+        saveDataToStorage();
+        
+        // Hiển thị thông báo thành công
+        document.getElementById('bookingMessage').innerHTML = `
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                <i class="fas fa-check-circle"></i> <strong>Đặt tour thành công!</strong><br>
+                <strong>Địa điểm:</strong> ${currentDestination.name} - ${currentDestination.location}<br>
+                <strong>Ngày khởi hành:</strong> ${date}<br>
+                <strong>Số lượng:</strong> ${people} người<br>
+                <strong>Tổng tiền:</strong> ${grandTotal.toLocaleString()} VND<br>
+                <hr>
+                <small>Mã đơn hàng: #${newBooking.id} | Vui lòng kiểm tra email để xác nhận.</small>
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        `;
+        
+        // Reset form
+        document.getElementById('bookingForm').reset();
+        document.getElementById('summaryPrice').innerHTML = '0 VND';
+        document.getElementById('summaryPeople').innerHTML = '0';
+        document.getElementById('summaryTax').innerHTML = '0 VND';
+        document.getElementById('summaryTotal').innerHTML = '0 VND';
+        currentDestination = null;
+        
+        // Scroll lên đầu form
+        window.scrollTo({ top: 400, behavior: 'smooth' });
+        
+        // Tự động ẩn thông báo sau 10 giây
+        setTimeout(() => {
+            const alert = document.querySelector('#bookingMessage .alert');
+            if (alert) {
+                alert.classList.remove('show');
+                setTimeout(() => {
+                    document.getElementById('bookingMessage').innerHTML = '';
+                }, 300);
+            }
+        }, 10000);
+    }
+    
+    // Khởi tạo khi trang load
+    document.addEventListener('DOMContentLoaded', function() {
+        loadDestinations();
+        
+        // Gán sự kiện
+        const select = document.getElementById('bookingDestination');
+        const peopleInput = document.getElementById('bookingPeople');
+        const form = document.getElementById('bookingForm');
+        
+        if (select) select.addEventListener('change', updateSummary);
+        if (peopleInput) peopleInput.addEventListener('input', updateSummary);
+        if (form) form.addEventListener('submit', handleBookingSubmit);
+        
+        // Nếu có destId từ URL (khi click từ trang địa điểm)
+        const urlParams = new URLSearchParams(window.location.search);
+        const destId = urlParams.get('destId');
+        if (destId && select) {
+            select.value = destId;
+            updateSummary();
+        }
+    });
+</script>
+</body>
+</html>
